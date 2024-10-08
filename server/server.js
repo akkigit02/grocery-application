@@ -1,6 +1,6 @@
 require('dotenv').config();
-require('./configs/database.config');
-const port = process.env.SERVER_PORT || 5000
+require('./configs/database.config.js');
+const port = process.env.SERVER_PORT || 5002
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -16,8 +16,6 @@ app.use(requestIp.mw());
 app.use(userAgent.express());
 app.use(cors());
 app.use('/api/', require('./routes/index.js'));
-const ClientManager=require('./managers/client.manager.js')
-app.get('/invoice/:id', ClientManager.getInvoiceInfo)
 app.get('*', (req, res) => {
     res.status(404).json({
         msg: 'Sorry, This route is not found on this server',
