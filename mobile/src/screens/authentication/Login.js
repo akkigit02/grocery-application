@@ -1,9 +1,11 @@
+import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-function Login() {
+const Login = () => {
   return (
-    <div>Login</div>
+      <Text>Login</Text>
   )
 }
 
 export default Login
+

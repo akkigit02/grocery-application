@@ -1,6 +1,4 @@
-
-import React from 'react';
-import { SafeAreaView, ScrollView, StatusBar, useColorScheme, View } from 'react-native';
+import { SafeAreaView, ScrollView, StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import { ErrorBoundary } from 'react-error-boundary';
 import GlobalError from './GlobalError';
 import Navigator from './src/navigation/Index'
@@ -15,19 +13,17 @@ function App() {
 
 
   return (
-    <SafeAreaView style={{}}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-      // backgroundColor={}
-      />
-      <ScrollView contentInsetAdjustmentBehavior="automatic" style={{}}>
-        <View>
-          <ErrorBoundary fallbackRender={GlobalError} onError={(error, stackTrace) => { sendClientLogs(error) }}>
-          </ErrorBoundary>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+    <>
+      <SafeAreaView style={{ flex: 1 }}>
+        <StatusBar barStyle={'light-content'}
+        // backgroundColor={}
+        />
+        <ErrorBoundary fallbackRender={GlobalError} onError={(error, stackTrace) => { sendClientLogs(error) }}>
+          <Navigator />
+        </ErrorBoundary>
+      </SafeAreaView>
+    </>
   );
 }
-
 
 export default App;
